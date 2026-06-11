@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotebookLM 社内スライド資料（プレビュー対応版）</title>
+    <style>
+        /* 全体レイアウト調整 */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #F0F2F5;
+            font-family: 'Meiryo UI', Meiryo, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* 16:9比率のスライド外枠設定 */
+        .slides-wrapper {
+            width: 960px;
+            height: 540px;
+            position: relative;
+            background-color: #FFFFFF;
+            border: 1px solid #DCDCDC;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border-radius: 4px;
+        }
+
+        /* 各スライドの基本スタイル設定 */
+        .slide {
+            display: none !important; /* アクティブ以外は非表示 */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 現在表示中のアクティブスライド */
+        .slide.active {
+            display: flex !important;
+        }
+
+        /* ページ切り替えコントロールパネル */
+        .controls-panel {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background-color: #FFFFFF;
+            padding: 12px 32px;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E4E4E7;
+        }
+
+        .controls-panel button {
+            background-color: #E60012; /* SOMPOレッド */
+            color: #FFFFFF;
+            border: none;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .controls-panel button:hover {
+            background-color: #b3000d;
+        }
+
+        .controls-panel button:active {
+            transform: scale(0.95);
+        }
+
+        .controls-panel button:disabled {
+            background-color: #E4E4E7;
+            color: #A1A1AA;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #page-indicator {
+            font-size: 15px;
+            font-weight: bold;
+            color: #27272A;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .helper-text {
+            font-size: 11px;
+            color: #71717A;
+            margin-top: -5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    
+    <!-- スライド本体表示エリア -->
+    <div class="slides-wrapper">
+
+        <!-- ==================== スライド1：カバーページ (表紙) ==================== -->
+        <div class="slide active" style="padding: 60px 80px;">
+            <div style="font-size: 16px; font-weight: bold; color: #333333; letter-spacing: 0.5px;">
+                SOMPOリスクマネジメント株式会社 御中
+            </div>
+            <div style="margin-top: 40px; flex-grow: 1;">
+                <div style="width: 70px; height: 4px; background-color: #E60012; margin-bottom: 24px;"></div>
+                <h1 style="font-size: 26px; font-weight: bold; color: #333333; line-height: 1.4; margin: 0 0 16px 0; letter-spacing: 0.5px;">
+                    NotebookLM：情報を成果に変える、<br>
+                    <span style="color: #E60012;">Googleの革新的AIノートブック</span>
+                </h1>
+                <p style="font-size: 14px; color: #666666; line-height: 1.6; margin: 0; letter-spacing: 0.5px;">
+                    ソース固定型AIがもたらす、ハルシネーションのない超高精度な情報整理・活用術
+                </p>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;">
+                <div style="font-size: 10px; color: #999999; letter-spacing: 0.5px;">
+                    ※社内勉強会・企画提案用資料
+                </div>
+                <div style="text-align: right; font-size: 12px; color: #333333; line-height: 1.8; letter-spacing: 0.5px;">
+                    2024年11月15日<br>
+                    <span style="font-weight: bold;">SOMPOリスクマネジメント株式会社 開発・企画チーム</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== スライド2：概要 ==================== -->
+        <div class="slide" style="padding: 40px 60px 30px 60px;">
+            <div>
+                <div style="font-size: 22pt; font-weight: bold; color: #333333; letter-spacing: 0.5px; margin-bottom: 4px;">
+                    1．NotebookLMとは？
+                </div>
+                <div style="font-size: 16pt; font-weight: bold; color: #E60012; letter-spacing: 0.5px; margin-bottom: 12px;">
+                    あなたのデータだけをインプットにする「自分専用AIアシスタント」
+                </div>
+                <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 24px; letter-spacing: 0.5px;">
+                    Googleが開発した最先端AIツール。従来のAIと異なり、<strong>ユーザー自身が提供した情報源（ソース）のみ</strong>を基準に機能するため、<strong>極めて正確でブレのない情報処理</strong>が可能です。
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 20px; flex-grow: 1; margin-bottom: 20px;">
+                <div style="flex: 1; background-color: #F9F9F9; border-radius: 4px; padding: 20px; border-top: 4px solid #7F7F7F; display: flex; flex-direction: column; box-sizing: border-box;">
+                    <div style="font-size: 14pt; font-weight: bold; color: #333333; margin-bottom: 10px; border-bottom: 1px solid #E0E0E0; padding-bottom: 6px; letter-spacing: 0.5px;">
+                        ソースの固定化
+                    </div>
+                    <div style="font-size: 12pt; color: #000000; line-height: 1.6;">
+                        PDF、Webサイト、YouTube動画など、ユーザーが登録した特定の資料のみをAIの知識源として固定します。
+                    </div>
+                </div>
+                <div style="flex: 1; background-color: #F9F9F9; border-radius: 4px; padding: 20px; border-top: 4px solid #E60012; display: flex; flex-direction: column; box-sizing: border-box;">
+                    <div style="font-size: 14pt; font-weight: bold; color: #E60012; margin-bottom: 10px; border-bottom: 1px solid #E0E0E0; padding-bottom: 6px; letter-spacing: 0.5px;">
+                        ハルシネーション抑制
+                    </div>
+                    <div style="font-size: 12pt; color: #000000; line-height: 1.6;">
+                        関係のないネット情報をシャットアウトすることで、<strong>AIの「嘘（事実に基づかない回答）」を徹底的に排除</strong>。
+                    </div>
+                </div>
+                <div style="flex: 1; background-color: #F9F9F9; border-radius: 4px; padding: 20px; border-top: 4px solid #7F7F7F; display: flex; flex-direction: column; box-sizing: border-box;">
+                    <div style="font-size: 14pt; font-weight: bold; color: #333333; margin-bottom: 10px; border-bottom: 1px solid #E0E0E0; padding-bottom: 6px; letter-spacing: 0.5px;">
+                        スマートな対話
+                    </div>
+                    <div style="font-size: 12pt; color: #000000; line-height: 1.6;">
+                        指定ソースに基づいた要約、Q&A、さらには音声解説やクイズなど、多彩なアウトプットを瞬時に作成します。
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E0E0E0; padding-top: 8px; font-size: 10pt; color: #7F7F7F; letter-spacing: 0.5px;">
+                <div>&copy; Sompo Risk Management</div>
+                <div>2</div>
+            </div>
+        </div>
+
+        <!-- ==================== スライド3：ハルシネーション抑制 ==================== -->
+        <div class="slide" style="padding: 40px 60px 30px 60px;">
+            <div>
+                <div style="font-size: 22pt; font-weight: bold; color: #333333; letter-spacing: 0.5px; margin-bottom: 4px;">
+                    2．最大の強み：徹底的なハルシネーションの抑制
+                </div>
+                <div style="font-size: 16pt; font-weight: bold; color: #E60012; letter-spacing: 0.5px; margin-bottom: 12px;">
+                    情報の信頼性を極限まで高める「ソース固定」技術
+                </div>
+                <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 24px; letter-spacing: 0.5px;">
+                    一般的なAIの課題である<strong>「事実に基づかない嘘の情報（ハルシネーション）」を徹底排除</strong>。ビジネスや専門的な研究においても、安心して利用できる情報基盤を提供します。
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 30px; flex-grow: 1; margin-bottom: 25px;">
+                <div style="flex: 1; background-color: #F9F9F9; border-radius: 4px; padding: 20px; border-left: 5px solid #7F7F7F; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 14pt; font-weight: bold; color: #333333; margin-bottom: 12px; letter-spacing: 0.5px;">
+                            ■ 「ソース限定」の回答ロジック
+                        </div>
+                        <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 12px;">
+                            AIは外部の不確かなWeb情報を勝手に学習しません。
+                        </div>
+                        <ul style="margin: 0; padding-left: 20px; font-size: 11pt; color: #333333; line-height: 1.6;">
+                            <li style="margin-bottom: 6px;">アップロード資料に記述がない内容は<strong>「書かれていません」と正確に回答</strong>。</li>
+                            <li>推測による事実の歪曲や捏造を防ぎます。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="flex: 1; background-color: #FFF5F5; border-radius: 4px; padding: 20px; border-left: 5px solid #E60012; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 14pt; font-weight: bold; color: #E60012; margin-bottom: 12px; letter-spacing: 0.5px;">
+                            ■ ファクトチェックを容易にする「引用元表示」
+                        </div>
+                        <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 12px;">
+                            AIが作成した回答文中に、<strong>情報のソース元への直接リンク（引用番号）</strong>が付与されます。
+                        </div>
+                        <ul style="margin: 0; padding-left: 20px; font-size: 11pt; color: #333333; line-height: 1.6;">
+                            <li style="margin-bottom: 6px;">引用箇所をクリックすると、<strong>ソース元の正確なページや段落へ一瞬でジャンプ</strong>。</li>
+                            <li>ファクトチェック作業の手間を大幅に削減します。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E0E0E0; padding-top: 8px; font-size: 10pt; color: #7F7F7F; letter-spacing: 0.5px;">
+                <div>&copy; Sompo Risk Management</div>
+                <div>3</div>
+            </div>
+        </div>
+
+        <!-- ==================== スライド4：インプット ＆ アウトプット ==================== -->
+        <div class="slide" style="padding: 40px 60px 30px 60px;">
+            <div>
+                <div style="font-size: 22pt; font-weight: bold; color: #333333; letter-spacing: 0.5px; margin-bottom: 4px;">
+                    3．柔軟なインプット ＆ 多彩なアウトプット
+                </div>
+                <div style="font-size: 16pt; font-weight: bold; color: #E60012; letter-spacing: 0.5px; margin-bottom: 12px;">
+                    バラバラのフォーマットを、望み通りの形式に瞬時に変換
+                </div>
+                <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 20px; letter-spacing: 0.5px;">
+                    PDF、ウェブ、動画などの<strong>多種多様な素材を1つのノートブックに集約</strong>。用途に合わせて、解説音声やクイズ、要約ドキュメントなど<strong>最適なアウトプットへ自由自在に再構成</strong>できます。
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-grow: 1; margin-bottom: 20px; gap: 15px;">
+                <div style="flex: 1; background-color: #F9F9F9; border-radius: 4px; padding: 20px; border-top: 4px solid #7F7F7F; box-sizing: border-box; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 14pt; font-weight: bold; color: #333333; margin-bottom: 12px; border-bottom: 1px solid #E0E0E0; padding-bottom: 6px; letter-spacing: 0.5px;">
+                            多様なインプット (ソース)
+                        </div>
+                        <ul style="margin: 0; padding-left: 20px; font-size: 12pt; color: #333333; line-height: 1.6;">
+                            <li style="margin-bottom: 6px;"><strong>ドキュメント</strong>: PDF, Google Doc, Slides, テキスト</li>
+                            <li style="margin-bottom: 6px;"><strong>ウェブリンク</strong>: 任意のURL（公開サイトなど）</li>
+                            <li><strong>動画・音声</strong>: YouTube動画の自動書き起こし</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="width: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                    <div style="font-size: 11px; font-weight: bold; color: #E60012; margin-bottom: 5px; letter-spacing: 0.5px;">NotebookLMが<br>統合・処理</div>
+                    <div style="width: 0; height: 0; border-top: 15px solid transparent; border-bottom: 15px solid transparent; border-left: 25px solid #E60012; margin: 5px 0;"></div>
+                </div>
+                <div style="flex: 1; background-color: #FFF5F5; border-radius: 4px; padding: 20px; border-top: 4px solid #E60012; box-sizing: border-box; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 14pt; font-weight: bold; color: #E60012; margin-bottom: 12px; border-bottom: 1px solid #FFC1C1; padding-bottom: 6px; letter-spacing: 0.5px;">
+                            多彩なアウトプット形式
+                        </div>
+                        <ul style="margin: 0; padding-left: 20px; font-size: 12pt; color: #333333; line-height: 1.6;">
+                            <li style="margin-bottom: 6px;"><strong>音声解説</strong>: AI 2名の対話型ポッドキャスト</li>
+                            <li style="margin-bottom: 6px;"><strong>スタディガイド</strong>: FAQ、用語集、クイズ</li>
+                            <li style="margin-bottom: 6px;"><strong>ビジネス資料</strong>: 要約、説明会台本、企画骨子</li>
+                            <li><strong>インタラクティブ対話</strong>: チャットでの個別質問</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E0E0E0; padding-top: 8px; font-size: 10pt; color: #7F7F7F; letter-spacing: 0.5px;">
+                <div>&copy; Sompo Risk Management</div>
+                <div>4</div>
+            </div>
+        </div>
+
+        <!-- ==================== スライド5：活用シナリオ ==================== -->
+        <div class="slide" style="padding: 40px 60px 30px 60px;">
+            <div>
+                <div style="font-size: 22pt; font-weight: bold; color: #333333; letter-spacing: 0.5px; margin-bottom: 4px;">
+                    4．実務・学習における具体的な活用シナリオ
+                </div>
+                <div style="font-size: 16pt; font-weight: bold; color: #E60012; letter-spacing: 0.5px; margin-bottom: 12px;">
+                    大量情報の整理から、迅速な意思決定支援まで
+                </div>
+                <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 20px; letter-spacing: 0.5px;">
+                    個人作業のスピードアップだけでなく、<strong>組織のナレッジ共有や学習プロセスの自動化</strong>など、多岐にわたる場面で生産性を飛躍的に高めます。
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex-grow: 1; margin-bottom: 20px;">
+                <div style="background-color: #F9F9F9; border-radius: 4px; padding: 16px 20px; border-left: 4px solid #7F7F7F; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 13pt; font-weight: bold; color: #333333; margin-bottom: 6px; letter-spacing: 0.5px;">
+                        ① 大量ドキュメントの整理・要約
+                    </div>
+                    <div style="font-size: 11pt; color: #333333; line-height: 1.5; margin: 0;">
+                        数百ページの製品マニュアルや技術論文などを一括投入。数秒で<strong>核心をついた要約や特定箇所の抽出</strong>が完了します。
+                    </div>
+                </div>
+                <div style="background-color: #FFF5F5; border-radius: 4px; padding: 16px 20px; border-left: 4px solid #E60012; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 13pt; font-weight: bold; color: #E60012; margin-bottom: 6px; letter-spacing: 0.5px;">
+                        ② リスク分析・迅速な意思決定支援
+                    </div>
+                    <div style="font-size: 11pt; color: #333333; line-height: 1.5; margin: 0;">
+                        競合分析資料や複雑な社内規定、法規制情報をソース化。<strong>Q&A形式で裏付けのある情報を即座に取得</strong>できます。
+                    </div>
+                </div>
+                <div style="background-color: #F9F9F9; border-radius: 4px; padding: 16px 20px; border-left: 4px solid #7F7F7F; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 13pt; font-weight: bold; color: #333333; margin-bottom: 6px; letter-spacing: 0.5px;">
+                        ③ 自習・自己研鑽の効率化
+                    </div>
+                    <div style="font-size: 11pt; color: #333333; line-height: 1.5; margin: 0;">
+                        専門書や関連するYouTube解説動画をすべて登録。<strong>AIが自動生成するオリジナルクイズやFAQ</strong>を活用できます。
+                    </div>
+                </div>
+                <div style="background-color: #F9F9F9; border-radius: 4px; padding: 16px 20px; border-left: 4px solid #7F7F7F; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 13pt; font-weight: bold; color: #333333; margin-bottom: 6px; letter-spacing: 0.5px;">
+                        ④ 議事録に基づく進捗・課題抽出
+                    </div>
+                    <div style="font-size: 11pt; color: #333333; line-height: 1.5; margin: 0;">
+                        複数の議事録や共有メールを読み込ませることで、プロジェクトの<strong>現在の進捗、未決定課題、タスク担当一覧</strong>を一発で抽出。
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E0E0E0; padding-top: 8px; font-size: 10pt; color: #7F7F7F; letter-spacing: 0.5px;">
+                <div>&copy; Sompo Risk Management</div>
+                <div>5</div>
+            </div>
+        </div>
+
+        <!-- ==================== スライド6：比較表 ==================== -->
+        <div class="slide" style="padding: 40px 60px 30px 60px;">
+            <div>
+                <div style="font-size: 22pt; font-weight: bold; color: #333333; letter-spacing: 0.5px; margin-bottom: 4px;">
+                    5．一般的なAIチャットツールとの比較
+                </div>
+                <div style="font-size: 16pt; font-weight: bold; color: #E60012; letter-spacing: 0.5px; margin-bottom: 12px;">
+                    汎用検索型から「ソース特化・カスタマイズ型」へのシフト
+                </div>
+                <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 20px; letter-spacing: 0.5px;">
+                    広く調べる従来のAIとは異なり、NotebookLMは<strong>「狭く、深く、正確に」</strong>情報を取り扱います。このコンセプトの違いが、信頼性を担保します。
+                </div>
+            </div>
+            <div style="flex-grow: 1; margin-bottom: 20px; display: flex; align-items: center;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 11pt;">
+                    <thead>
+                        <tr style="background-color: #7F7F7F; color: #FFFFFF;">
+                            <th style="padding: 10px 14px; border: 1px solid #E0E0E0; font-size: 12pt; width: 18%; font-weight: bold; letter-spacing: 0.5px;">比較項目</th>
+                            <th style="padding: 10px 14px; border: 1px solid #E0E0E0; font-size: 12pt; width: 41%; font-weight: bold; letter-spacing: 0.5px;">一般的なAIチャット (ChatGPTなど)</th>
+                            <th style="padding: 10px 14px; border: 1px solid #E0E0E0; font-size: 12pt; width: 41%; font-weight: bold; letter-spacing: 0.5px; background-color: #E60012;">NotebookLM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; font-weight: bold; background-color: #F9F9F9; color: #333333;">学習ソース</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #333333; line-height: 1.4;">ネット上の広範なWeb情報・一般知識</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #000000; line-height: 1.4; background-color: #FFF5F5; font-weight: bold;">ユーザーが提供した特定のデータのみ</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; font-weight: bold; background-color: #F9F9F9; color: #333333;">嘘・誤情報の頻度</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #333333; line-height: 1.4;">比較的高い（もっともらしい嘘を吐く場合がある）</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #000000; line-height: 1.4; background-color: #FFF5F5; font-weight: bold;">極めて低い（ソース記載外のことは回答しない）</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; font-weight: bold; background-color: #F9F9F9; color: #333333;">カスタマイズ性</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #333333; line-height: 1.4;">低い（一貫したコンテキスト維持が難しい）</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #000000; line-height: 1.4; background-color: #FFF5F5; font-weight: bold;">非常に高い（自分の資料に完全特化した動き）</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; font-weight: bold; background-color: #F9F9F9; color: #333333;">最適用途</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #333333; line-height: 1.4;">アイデア発想、一般的な文章作成、プログラミング</td>
+                            <td style="padding: 10px 14px; border: 1px solid #E0E0E0; color: #000000; line-height: 1.4; background-color: #FFF5F5; font-weight: bold;">特定資料の分析、ファクトチェック、マニュアル学習</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E0E0E0; padding-top: 8px; font-size: 10pt; color: #7F7F7F; letter-spacing: 0.5px;">
+                <div>&copy; Sompo Risk Management</div>
+                <div>6</div>
+            </div>
+        </div>
+
+        <!-- ==================== スライド7：まとめ ==================== -->
+        <div class="slide" style="padding: 40px 60px 30px 60px;">
+            <div>
+                <div style="font-size: 22pt; font-weight: bold; color: #333333; letter-spacing: 0.5px; margin-bottom: 4px;">
+                    6．まとめ：情報の「所有」から「活用」の時代へ
+                </div>
+                <div style="font-size: 16pt; font-weight: bold; color: #E60012; letter-spacing: 0.5px; margin-bottom: 12px;">
+                    NotebookLMがもたらす新たな生産性基準
+                </div>
+                <div style="font-size: 12pt; color: #000000; line-height: 1.6; margin-bottom: 24px; letter-spacing: 0.5px;">
+                    NotebookLMの導入は、蓄積された「テキスト」を瞬時に<strong>対話可能なアクティブ資産</strong>へと進化させ、組織全体の意思決定を加速します。
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 20px; flex-grow: 1; margin-bottom: 20px;">
+                <div style="flex: 1; background-color: #F9F9F9; border-radius: 4px; padding: 18px; border-top: 4px solid #7F7F7F; box-sizing: border-box; display: flex; flex-direction: column; position: relative;">
+                    <div style="font-size: 24pt; font-weight: bold; color: #E0E0E0; position: absolute; top: 10px; right: 15px; line-height: 1;">01</div>
+                    <div style="font-size: 12pt; font-weight: bold; color: #333333; margin-bottom: 10px; letter-spacing: 0.5px; padding-right: 30px;">
+                        情報過多の根本的解消
+                    </div>
+                    <div style="font-size: 11pt; color: #333333; line-height: 1.5; margin: 0;">
+                        「読むだけで終わっていた大量のドキュメント」を整理し、<strong>知のネットワーク</strong>として再構築。瞬時に的確な回答を引き出せます。
+                    </div>
+                </div>
+                <div style="flex: 1; background-color: #FFF5F5; border-radius: 4px; padding: 18px; border-top: 4px solid #E60012; box-sizing: border-box; display: flex; flex-direction: column; position: relative;">
+                    <div style="font-size: 24pt; font-weight: bold; color: #FFD2D2; position: absolute; top: 10px; right: 15px; line-height: 1;">02</div>
+                    <div style="font-size: 12pt; font-weight: bold; color: #E60012; margin-bottom: 10px; letter-spacing: 0.5px; padding-right: 30px;">
+                        知的生産プロセスの変革
+                    </div>
+                    <div style="font-size: 11pt; color: #333333; line-height: 1.5; margin: 0;">
+                        要約、FAQ、解説音声生成などの下準備をAIが代行。人間は<strong>クリエイティブな課題解決や意思決定に集中</strong>できます。
+                    </div>
+                </div>
+                <div style="flex: 1; background-color: #F9F9F9; border-radius: 4px; padding: 18px; border-top: 4px solid #7F7F7F; box-sizing: border-box; display: flex; flex-direction: column; position: relative;">
+                    <div style="font-size: 24pt; font-weight: bold; color: #E0E0E0; position: absolute; top: 10px; right: 15px; line-height: 1;">03</div>
+                    <div style="font-size: 12pt; font-weight: bold; color: #333333; margin-bottom: 10px; letter-spacing: 0.5px; padding-right: 30px;">
+                        組織内での今後の展開
+                    </div>
+                    <div style="font-size: 11pt; color: #333333; line-height: 1.5; margin: 0;">
+                        まずは個人・チーム内での活用から開始し、ゆくゆくは共有知を集約した「<strong>組織用カスタムナレッジベース</strong>」を目指します。
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E0E0E0; padding-top: 8px; font-size: 10pt; color: #7F7F7F; letter-spacing: 0.5px;">
+                <div>&copy; Sompo Risk Management</div>
+                <div>7</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- コントロールボタン -->
+    <div class="controls-panel">
+        <button id="prev-btn" onclick="prevSlide()" disabled>前へ</button>
+        <span id="page-indicator">1 / 7</span>
+        <button id="next-btn" onclick="nextSlide()">次へ</button>
+    </div>
+
+    <!-- 操作ヘルプ表示 -->
+    <div class="helper-text">
+        ※ キーボードの「 ← 」「 → 」キー、または「スペース」キーでもスライドを切り替えられます。
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const pageIndicator = document.getElementById('page-indicator');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    // 指定した番号のスライドに表示を切り替える関数
+    function showSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+        
+        // 現在のスライドを隠す
+        slides[currentSlide].classList.remove('active');
+        
+        // 新しいスライドを表示する
+        currentSlide = index;
+        slides[currentSlide].classList.add('active');
+        
+        // ページ番号表示とボタンの活性・非活性状態を更新
+        pageIndicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    // 「前へ」進むアクション
+    function prevSlide() {
+        if (currentSlide > 0) {
+            showSlide(currentSlide - 1);
+        }
+    }
+
+    // 「次へ」進むアクション
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            showSlide(currentSlide + 1);
+        }
+    }
+
+    // キーボードショートカットイベントの登録
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowLeft') {
+            prevSlide();
+        } else if (event.key === 'ArrowRight' || event.key === ' ') {
+            // スペースキー押下時にブラウザがスクロールしてしまうのを防ぐ
+            if (event.key === ' ') {
+                event.preventDefault();
+            }
+            nextSlide();
+        }
+    });
+</script>
+
+</body>
+</html>
